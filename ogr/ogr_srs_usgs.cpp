@@ -440,7 +440,7 @@ OGRErr OGRSpatialReference::importFromUSGS(long iProjSys, long iZone,
                         pfnUnpackAnglesFn(padfPrjParams[0]);
                     iZone = static_cast<long>(
                         ((dfUnpackedAngle + 180.0) / 6.0) + 1.0);
-                    if (dfUnpackedAngle < 0)
+                    if (pfnUnpackAnglesFn(padfPrjParams[1]) < 0)
                         bNorth = FALSE;
                 }
             }
