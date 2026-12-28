@@ -27,7 +27,8 @@ constexpr int NONE_VAL = -1L;
 // This function computes zone number from the central meridian parameter.
 static int GetZoneNumberGK(double dfCenterLong)
 {
-    return static_cast<int>((dfCenterLong + 363.0) / 6.0 + 0.5) % 60;
+    // Zones run from 1 to 60.
+    return (static_cast<int>((dfCenterLong + 363.0) / 6.0 + 0.5) - 1) % 60 + 1;
 }
 
 static int GetZoneNumberUTM(double dfCenterLong)
